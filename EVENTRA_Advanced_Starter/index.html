@@ -1,0 +1,538 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+
+  <meta name="description" content="EVENTRA — discover, create and manage college festivals.">
+  <meta name="theme-color" content="#10101a">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+
+  <title>EVENTRA — Your Campus. Your Events.</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Main stylesheet -->
+  <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+  <!-- Background effects -->
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+
+  <!-- Navigation -->
+  <header class="topbar">
+
+    <a class="brand" href="#" data-page="home">
+      <span class="brand-mark">E</span>
+      EVENTRA<span class="brand-dot">.</span>
+    </a>
+
+    <nav class="nav-links" aria-label="Main navigation">
+
+      <button class="nav-link active" data-page="home">Home</button>
+
+      <button class="nav-link" data-page="explore">
+        Explore Fests
+      </button>
+
+      <button class="nav-link" data-page="create">
+        Create Fest
+      </button>
+
+      <button class="nav-link" data-page="registrations">
+        My Registrations
+      </button>
+
+    </nav>
+
+    <div class="nav-actions">
+
+      <button
+        class="icon-btn"
+        id="themeToggle"
+        aria-label="Toggle theme"
+        title="Toggle light/dark theme">
+        ☼
+      </button>
+
+      <button class="login-btn" id="accountBtn">
+        Login
+      </button>
+
+      <button
+        class="menu-btn"
+        id="menuBtn"
+        aria-label="Open menu"
+        aria-expanded="false">
+        ☰
+      </button>
+
+    </div>
+
+  </header>
+
+
+  <!-- Main website -->
+  <main>
+
+    <!-- HOME PAGE -->
+    <section id="homePage" class="page active">
+
+      <div class="hero">
+
+        <div class="hero-copy">
+
+          <div class="eyebrow">
+            <span class="pulse"></span>
+            YOUR CAMPUS. YOUR EVENTS.
+          </div>
+
+          <h1>
+            Make campus<br>
+            <span>unforgettable.</span>
+          </h1>
+
+          <p class="hero-text">
+            Discover the energy, creativity and community of college
+            festivals — all in one place.
+          </p>
+
+          <div class="hero-actions">
+
+            <button class="primary-btn" data-page="explore">
+              Explore festivals <span>↗</span>
+            </button>
+
+            <button class="secondary-btn" data-page="create">
+              Create a fest
+            </button>
+
+          </div>
+
+          <div class="hero-proof">
+
+            <div class="avatar-stack">
+              <i>🎸</i>
+              <i>🎨</i>
+              <i>🏆</i>
+            </div>
+
+            <span>Built for every campus community</span>
+
+          </div>
+
+        </div>
+
+
+        <div class="hero-art">
+
+          <div class="orbit orbit-a"></div>
+          <div class="orbit orbit-b"></div>
+
+          <div class="hero-ticket">
+
+            <div class="ticket-top">
+              <span>EVENTRA / LIVE</span>
+              <span>NO. 001</span>
+            </div>
+
+            <div class="ticket-emoji">🎪</div>
+
+            <h3>
+              THE<br>
+              FEST<br>
+              SEASON
+            </h3>
+
+            <div class="ticket-bottom">
+              <span>CREATE · DISCOVER · EXPERIENCE</span>
+              <b>2026</b>
+            </div>
+
+          </div>
+
+          <div class="float-card float-card-one">
+            <span>✦</span> Find your next vibe
+          </div>
+
+          <div class="float-card float-card-two">
+            <span>↗</span> Made for campus life
+          </div>
+
+        </div>
+
+      </div>
+
+
+      <!-- Statistics -->
+      <div class="stats-strip">
+
+        <div>
+          <strong id="statFests">06</strong>
+          <span>Featured festivals</span>
+        </div>
+
+        <div>
+          <strong>24/7</strong>
+          <span>Explore anytime</span>
+        </div>
+
+        <div>
+          <strong>∞</strong>
+          <span>Campus memories</span>
+        </div>
+
+      </div>
+
+
+      <!-- Trending festivals -->
+      <section class="content-section">
+
+        <div class="section-heading">
+
+          <div>
+            <div class="eyebrow">DON'T MISS OUT</div>
+            <h2>Trending on campus<span>.</span></h2>
+          </div>
+
+          <button class="text-btn" data-page="explore">
+            View all festivals ↗
+          </button>
+
+        </div>
+
+        <div id="featuredGrid" class="fest-grid"></div>
+
+      </section>
+
+    </section>
+
+
+    <!-- EXPLORE PAGE -->
+    <section id="explorePage" class="page">
+
+      <div class="page-heading">
+
+        <div class="eyebrow">FIND YOUR NEXT EXPERIENCE</div>
+
+        <h1>Explore <span>Fests.</span></h1>
+
+        <p>
+          From late-night gigs to big ideas —
+          find something worth showing up for.
+        </p>
+
+      </div>
+
+
+      <div class="filter-bar">
+
+        <label class="search-box">
+
+          <span>⌕</span>
+
+          <input
+            id="searchInput"
+            type="search"
+            placeholder="Search festivals, venues, categories..."
+            aria-label="Search festivals">
+
+        </label>
+
+
+        <select id="categoryFilter" aria-label="Filter by category">
+
+          <option value="All">All categories</option>
+          <option>Technical</option>
+          <option>Cultural</option>
+          <option>Music</option>
+          <option>Sports</option>
+          <option>Gaming</option>
+          <option>Dance</option>
+
+        </select>
+
+
+        <select id="sortFilter" aria-label="Sort festivals">
+
+          <option value="soon">Date: soonest</option>
+          <option value="name">Name: A–Z</option>
+
+        </select>
+
+      </div>
+
+
+      <div id="allFestGrid" class="fest-grid"></div>
+
+      <p id="emptyState" class="empty-state hidden">
+        No festivals found. Try another search or category.
+      </p>
+
+    </section>
+
+
+    <!-- CREATE FEST PAGE -->
+    <section id="createPage" class="page">
+
+      <div class="page-heading">
+
+        <div class="eyebrow">BRING YOUR IDEA TO LIFE</div>
+
+        <h1>Create a <span>Fest.</span></h1>
+
+        <p>
+          Share your campus event with the EVENTRA community.
+        </p>
+
+      </div>
+
+
+      <form id="createForm" class="form-card">
+
+        <div class="form-grid">
+
+          <label class="field full">
+            Festival name
+
+            <input
+              name="name"
+              required
+              maxlength="55"
+              placeholder="e.g. TechNova 2026">
+          </label>
+
+
+          <label class="field">
+            Category
+
+            <select name="category" required>
+
+              <option value="">Choose a category</option>
+              <option>Technical</option>
+              <option>Cultural</option>
+              <option>Music</option>
+              <option>Sports</option>
+              <option>Gaming</option>
+              <option>Dance</option>
+
+            </select>
+          </label>
+
+
+          <label class="field">
+            Date
+
+            <input name="date" type="date" required>
+          </label>
+
+
+          <label class="field">
+            Venue
+
+            <input
+              name="venue"
+              required
+              placeholder="College auditorium">
+          </label>
+
+
+          <label class="field">
+            Registration fee (₹)
+
+            <input
+              name="fee"
+              type="number"
+              min="0"
+              value="0"
+              required>
+          </label>
+
+
+          <label class="field full">
+            Short description
+
+            <textarea
+              name="description"
+              rows="4"
+              required
+              maxlength="240"
+              placeholder="What makes this festival special?"></textarea>
+          </label>
+
+        </div>
+
+
+        <button class="primary-btn" type="submit">
+          Publish festival <span>↗</span>
+        </button>
+
+        <p class="form-note">
+          Demo version: festivals are saved in this browser using local storage.
+        </p>
+
+      </form>
+
+    </section>
+
+
+    <!-- REGISTRATIONS PAGE -->
+    <section id="registrationsPage" class="page">
+
+      <div class="page-heading">
+
+        <div class="eyebrow">YOUR EVENT PASSES</div>
+
+        <h1>My <span>Registrations.</span></h1>
+
+        <p>
+          Keep track of the festivals you've signed up for.
+        </p>
+
+      </div>
+
+      <div id="registrationList" class="registration-list"></div>
+
+    </section>
+
+  </main>
+
+
+  <!-- FOOTER -->
+  <footer>
+
+    <a class="brand" href="#" data-page="home">
+      <span class="brand-mark">E</span>
+      EVENTRA<span class="brand-dot">.</span>
+    </a>
+
+    <span>Discover. Create. Celebrate.</span>
+
+    <span>© 2026 EVENTRA</span>
+
+  </footer>
+
+
+  <!-- LOGIN / SIGNUP MODAL -->
+  <div class="modal-backdrop hidden" id="authModal">
+
+    <div class="modal">
+
+      <button class="modal-close" data-close aria-label="Close">
+        ×
+      </button>
+
+      <div class="eyebrow">WELCOME TO EVENTRA</div>
+
+      <h2 id="authTitle">
+        Welcome back<span>.</span>
+      </h2>
+
+      <p class="modal-sub" id="authSubtitle">
+        Log in to manage your campus experience.
+      </p>
+
+
+      <form id="authForm">
+
+        <label class="field">
+          Email address
+
+          <input
+            type="email"
+            name="email"
+            required
+            placeholder="you@example.com">
+        </label>
+
+
+        <label class="field">
+          Password
+
+          <div class="password-wrap">
+
+            <input
+              id="passwordInput"
+              type="password"
+              name="password"
+              required
+              minlength="6"
+              placeholder="At least 6 characters">
+
+            <button type="button" id="showPassword">
+              Show
+            </button>
+
+          </div>
+
+        </label>
+
+
+        <button
+          class="primary-btn full-btn"
+          id="authSubmit"
+          type="submit">
+
+          Login <span>↗</span>
+
+        </button>
+
+      </form>
+
+
+      <p class="switch-auth" id="authSwitch">
+
+        New to EVENTRA?
+
+        <button type="button" id="switchAuth">
+          Create an account
+        </button>
+
+      </p>
+
+
+      <p class="form-note">
+        Demo login only. Do not use a real or reused password.
+        This static site does not provide secure production authentication.
+      </p>
+
+    </div>
+
+  </div>
+
+
+  <!-- FESTIVAL DETAILS MODAL -->
+  <div class="modal-backdrop hidden" id="detailModal">
+
+    <div class="modal detail-modal">
+
+      <button class="modal-close" data-close aria-label="Close">
+        ×
+      </button>
+
+      <div id="detailContent"></div>
+
+    </div>
+
+  </div>
+
+
+  <!-- Notification -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+
+  <!-- JavaScript -->
+  <script src="script.js"></script>
+
+</body>
+</html>
